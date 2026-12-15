@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Da Nails Estudio · Uñas</title>
+<title>DA NailsStudio · Uñas</title>
 <meta name="claude:search" content="Página web de muestra para una estética de uñas, en tonos nude, rosa y crema. Tiene portada con foto, vista breve de trabajos con galería completa, reseñas, agenda de citas que solo muestra horarios libres y sección de ubicación y horario. Sitio de salón de manicure con reservaciones en línea.">
-<meta name="description" content="Da Nails Estudio, estética de uñas. Agenda tu cita en línea.">
+<meta name="description" content="DA NailsStudio, estética de uñas. Agenda tu cita en línea.">
 <meta name="theme-color" content="#FBF7F2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -190,6 +190,7 @@ h2{font-size:clamp(34px,4.6vw,52px)}
 .pin{width:54px;height:54px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--rose);display:grid;place-items:center;margin:0 auto 18px;box-shadow:0 10px 24px -8px rgba(154,92,85,.6)}
 .pin::after{content:"";width:18px;height:18px;border-radius:50%;background:var(--paper)}
 .map p{margin:0;color:var(--muted);font-size:14px}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.75) sepia(.12)}
 .map strong{display:block;font-family:var(--serif);font-size:26px;font-weight:500;color:var(--ink);margin-bottom:4px}
 .info{display:grid;gap:18px}
 .info .card{box-shadow:none}
@@ -267,7 +268,7 @@ body.locked{overflow:hidden}
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#inicio" aria-label="Da Nails Estudio, inicio"><b data-f="nombre">Da Nails</b><span>Estudio</span></a>
+    <a class="brand" href="#inicio" aria-label="DA NailsStudio, inicio"><b>DA Nails</b><span>Studio</span></a>
     <nav class="navlinks" aria-label="Secciones">
       <a href="#galeria">Galería</a><a href="#resenas">Reseñas</a><a href="#agenda">Agenda</a><a href="#ubicacion">Ubicación</a>
     </nav>
@@ -384,7 +385,8 @@ body.locked{overflow:hidden}
       </div>
       <div class="loc">
         <div class="map reveal" id="map">
-          <div><div class="pin"></div><strong data-f="nombreCompleto">Da Nails Estudio</strong><p id="addrMap"></p></div>
+          <div><div class="pin"></div><strong>DA NailsStudio</strong><p id="addrMap"></p></div>
+          <iframe title="Mapa de DA NailsStudio" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=DA+NailsStudio,+C.+22+122,+Nora+Quintana,+97246+M%C3%A9rida,+Yuc.&amp;hl=es&amp;z=16&amp;output=embed"></iframe>
         </div>
         <div class="info reveal">
           <div class="card">
@@ -405,8 +407,8 @@ body.locked{overflow:hidden}
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="#inicio"><b>Da Nails</b><span>Estudio</span></a>
-    <span>© <span id="year"></span> Da Nails Estudio · Estética de uñas</span>
+    <a class="brand" href="#inicio"><b>DA Nails</b><span>Studio</span></a>
+    <span>© <span id="year"></span> DA NailsStudio · Estética de uñas</span>
   </div>
 </footer>
 
@@ -415,7 +417,7 @@ body.locked{overflow:hidden}
   <div class="gview-bar">
     <div class="wrap">
       <button class="btn btn-ghost" type="button" data-close-gallery><svg><use href="#i-back"/></svg>Volver</button>
-      <a class="brand" href="#inicio" data-close-gallery><b>Da Nails</b><span>Estudio</span></a>
+      <a class="brand" href="#inicio" data-close-gallery><b>DA Nails</b><span>Studio</span></a>
       <a class="btn btn-primary" href="#agenda" data-close-gallery>Agendar</a>
     </div>
   </div>
@@ -442,12 +444,12 @@ body.locked{overflow:hidden}
    Todo lo que esté en null se muestra como "Por confirmar".
    ============================================================ */
 const NEGOCIO = {
-  nombre: "Da Nails Estudio",
-  direccion: null,          // "Calle 00 #000, Colonia, Ciudad, CP"
+  nombre: "DA NailsStudio",
+  direccion: "C. 22 #122, Nora Quintana, 97246 Mérida, Yuc.",
   telefono: null,           // "9990000000"
   calificacion: null,       // 4.9
   totalResenas: null,       // 120
-  mapsUrl: null,            // enlace de Google Maps (Cómo llegar)
+  mapsUrl: "https://maps.google.com/?cid=4156253790197700016",  // ficha de Google Maps (Cómo llegar)
   resenaUrl: null,          // enlace "Escribir una reseña"
   // Horario publicado en Maps: [abre, cierra] en formato 24 h, o null si cierra. 0 = domingo.
   horario: null,
