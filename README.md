@@ -11,7 +11,7 @@ Todos los datos del negocio están en el bloque `NEGOCIO` al inicio del `<script
 - `telefono`, `calificacion`, `totalResenas`
 - `mapsUrl` (Cómo llegar) y `resenaUrl` (Escribir una reseña)
 - `horario` (por día, 0 = domingo)
-- `fotos` (poner las imágenes en `img/`) y `resenas` (las mejores de Google Maps)
+- `fotos` (ya tiene 4 trabajos en `img/trabajo-1..4.jpg`; agregar más ahí) y `resenas` (las mejores de Google Maps)
 
 Ya están capturados el nombre, la dirección (C. 22 #122, Nora Quintana, Mérida) y el enlace a la ficha de Maps.
 

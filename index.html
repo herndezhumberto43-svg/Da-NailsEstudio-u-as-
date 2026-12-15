@@ -105,6 +105,8 @@ h2{font-size:clamp(34px,4.6vw,52px)}
 .bento{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:220px 220px;gap:14px}
 .tile{position:relative;border:0;padding:0;border-radius:var(--r-md);overflow:hidden;cursor:zoom-in;background:var(--sand)}
 .tile:first-child{grid-row:span 2}
+.bento.four{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto}
+.bento.four .tile{grid-row:auto;aspect-ratio:3/4}
 .tile img,.tile .ph{width:100%;height:100%;object-fit:cover;transition:transform 600ms var(--ease-out)}
 @media (hover:hover) and (pointer:fine){.tile:hover img,.tile:hover .ph{transform:scale(1.03)}}
 .tile:active{transform:scale(.99);transition:transform 160ms var(--ease-out)}
@@ -112,8 +114,11 @@ h2{font-size:clamp(34px,4.6vw,52px)}
   .bento{grid-template-columns:1fr 1fr;grid-template-rows:240px 150px}
   .tile:first-child{grid-column:span 2;grid-row:auto}
   .tile:nth-child(n+4){display:none}
+  .bento.four{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
+  .bento.four .tile{grid-column:auto;display:block}
 }
 .note{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:13px;color:var(--muted)}
+.note[hidden]{display:none}
 .note svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--gold)}
 
 /* Reviews */
@@ -454,7 +459,12 @@ const NEGOCIO = {
   // Horario publicado en Maps: [abre, cierra] en formato 24 h, o null si cierra. 0 = domingo.
   horario: null,
   // Fotos del estudio: [{src:"img/foto1.jpg", alt:"Descripción"}]
-  fotos: [],
+  fotos: [
+    {src:"img/trabajo-1.jpg", alt:"Francés amarillo con lunares y moras azules"},
+    {src:"img/trabajo-2.jpg", alt:"Uñas rosas con corazones rojos y moño"},
+    {src:"img/trabajo-3.jpg", alt:"Almendradas en rojo cereza y nude con moño"},
+    {src:"img/trabajo-4.jpg", alt:"Almendradas negras con efecto telaraña"}
+  ],
   // Mejores reseñas: [{nombre:"Ana", estrellas:5, texto:"..."}]
   resenas: []
 };
@@ -507,8 +517,9 @@ const fotos = NEGOCIO.fotos.length ? NEGOCIO.fotos : Array.from({length:9}, (_,i
 const ratios = ["4/5","1/1","3/4","4/5","5/4","3/4","1/1","4/5","3/4"];
 const media = (f,i) => f.ph
   ? `<div class="ph ph-${i%6}" style="--ar:${ratios[i%ratios.length]}"><div><svg><use href="#i-img"/></svg>Foto ${i+1}</div></div>`
-  : `<img src="${esc(f.src)}" alt="${esc(f.alt||"")}" loading="lazy" decoding="async">`;
+  : `<img src="${esc(f.src)}" alt="${esc(f.alt||"")}" decoding="async">`;
 $("#galleryNote").hidden = !!NEGOCIO.fotos.length;
+$("#bento").classList.toggle("four", fotos.length === 4 && !fotos[0].ph);
 $("#bento").innerHTML = fotos.slice(0,5).map((f,i) => `<button class="tile" type="button" data-i="${i}" aria-label="Ampliar ${esc(f.alt||"foto")}">${media(f,i)}</button>`).join("");
 $("#masonry").innerHTML = fotos.map((f,i) => `<button class="tile" type="button" data-i="${i}" aria-label="Ampliar ${esc(f.alt||"foto")}">${media(f,i)}</button>`).join("");
 
