@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Da Nails Estudio · Uñas</title>
+<meta name="description" content="Da Nails Estudio, estética de uñas. Agenda tu cita en línea.">
+<meta name="theme-color" content="#FBF7F2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.jpg">
+<style>
+:root{
+  --cream:#FBF7F2; --paper:#FFFDFA; --sand:#F3EAE1; --nude:#E8D5C9; --blush:#D9AFA6;
+  --rose:#B9776F; --rose-deep:#9A5C55; --gold:#B8925A; --ink:#3A2E29; --muted:#7D6C64; --line:#E9DED4;
+  --ease-out:cubic-bezier(.23,1,.32,1); --ease-in-out:cubic-bezier(.77,0,.175,1);
+  --r-lg:28px; --r-md:18px; --r-sm:12px;
+  --shadow:0 1px 2px rgba(58,46,41,.04),0 12px 32px -12px rgba(58,46,41,.14);
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Manrope",system-ui,-apple-system,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+button,input,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+section{scroll-margin-top:84px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--rose-deep)}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor;opacity:.6}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.6vw,52px)}
+.lead{color:var(--muted);max-width:52ch}
+.sec{padding:clamp(72px,10vw,128px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.sec-head h2{margin-top:14px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;border:1px solid transparent;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;user-select:none;
+  transition:transform 160ms var(--ease-out),background-color 200ms ease,color 200ms ease,border-color 200ms ease,box-shadow 200ms ease}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--ink);color:var(--cream)}
+.btn-rose{background:var(--rose);color:#fff}
+.btn-ghost{background:transparent;border-color:color-mix(in srgb,var(--ink) 22%,transparent)}
+@media (hover:hover) and (pointer:fine){
+  .btn-primary:hover{background:#2a211d}
+  .btn-rose:hover{background:var(--rose-deep)}
+  .btn-ghost:hover{border-color:var(--ink)}
+}
+.btn svg{width:18px;height:18px;flex:none}
+.btn[aria-disabled="true"]{cursor:not-allowed;opacity:.55}
+.btn[aria-disabled="true"]:active{transform:scale(.99)}
+.btn:focus-visible,.chip:focus-visible,.slot:focus-visible,.tile:focus-visible,.navlinks a:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.soon{font-size:11px;font-weight:600;letter-spacing:.04em;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,currentColor 12%,transparent)}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--cream) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color 200ms ease}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.brand{display:flex;align-items:baseline;gap:8px;text-decoration:none}
+.brand b{font-family:var(--serif);font-size:28px;font-weight:600;letter-spacing:-.01em}
+.brand span{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.navlinks{display:flex;gap:30px;font-size:14px;font-weight:500}
+.navlinks a{text-decoration:none;color:var(--muted);transition:color 200ms ease;border-radius:4px}
+@media (hover:hover){.navlinks a:hover{color:var(--ink)}}
+.nav .btn{min-height:42px;padding:0 20px;font-size:14px}
+@media (max-width:860px){.navlinks{display:none}}
+
+/* Hero */
+.hero{padding:clamp(28px,5vw,56px) 0 clamp(64px,8vw,104px)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,80px);align-items:center}
+.hero h1{font-size:clamp(48px,7.4vw,92px);margin:18px 0 22px}
+.hero h1 em{font-style:italic;color:var(--rose)}
+.hero .lead{font-size:18px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.hero-meta{display:flex;gap:28px;margin-top:44px;padding-top:26px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);flex-wrap:wrap}
+.hero-meta strong{display:block;color:var(--ink);font-weight:600;font-size:15px}
+.arch{position:relative;justify-self:end;width:100%;max-width:500px}
+.arch-frame{aspect-ratio:4/5;border-radius:999px 999px var(--r-lg) var(--r-lg);overflow:hidden;background:var(--nude);box-shadow:var(--shadow)}
+.arch-frame img{width:100%;height:100%;object-fit:cover;object-position:49% 40%;transform:scale(1.02)}
+.arch::before{content:"";position:absolute;inset:-14px -14px 22px 22px;border:1px solid var(--blush);border-radius:999px 999px var(--r-lg) var(--r-lg);z-index:-1}
+.arch-badge{position:absolute;left:-26px;bottom:44px;background:var(--paper);border-radius:var(--r-md);padding:14px 18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;font-size:13px;line-height:1.35}
+.arch-badge i{width:36px;height:36px;border-radius:50%;background:var(--sand);display:grid;place-items:center;color:var(--rose-deep);font-style:normal}
+.arch-badge b{display:block;font-size:14px}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .arch{justify-self:center;max-width:420px;order:-1}
+  .arch-badge{left:12px}
+}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity 700ms var(--ease-out),transform 700ms var(--ease-out)}
+.reveal.in{opacity:1;transform:none}
+.hero .reveal:nth-child(2){transition-delay:60ms}.hero .reveal:nth-child(3){transition-delay:110ms}.hero .reveal:nth-child(4){transition-delay:150ms}.hero .reveal:nth-child(5){transition-delay:180ms}
+
+/* Placeholder photo */
+.ph{position:relative;width:100%;height:100%;display:grid;place-items:center;color:color-mix(in srgb,var(--ink) 55%,transparent);font-size:12px;font-weight:600;letter-spacing:.06em;text-align:center}
+.ph svg{width:28px;height:28px;margin:0 auto 8px;opacity:.6}
+.ph-0{background:linear-gradient(150deg,#F2E1D8,#E2C3B6)}.ph-1{background:linear-gradient(150deg,#EFE6DD,#D9C7B5)}.ph-2{background:linear-gradient(150deg,#F5E4E1,#DDB2AB)}
+.ph-3{background:linear-gradient(150deg,#EEE2D3,#D7BC98)}.ph-4{background:linear-gradient(150deg,#F3E7E4,#CFA9A2)}.ph-5{background:linear-gradient(150deg,#F1EAE2,#E0CFC0)}
+
+/* Gallery preview */
+.bento{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:220px 220px;gap:14px}
+.tile{position:relative;border:0;padding:0;border-radius:var(--r-md);overflow:hidden;cursor:zoom-in;background:var(--sand)}
+.tile:first-child{grid-row:span 2}
+.tile img,.tile .ph{width:100%;height:100%;object-fit:cover;transition:transform 600ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.tile:hover img,.tile:hover .ph{transform:scale(1.03)}}
+.tile:active{transform:scale(.99);transition:transform 160ms var(--ease-out)}
+@media (max-width:760px){
+  .bento{grid-template-columns:1fr 1fr;grid-template-rows:240px 150px}
+  .tile:first-child{grid-column:span 2;grid-row:auto}
+  .tile:nth-child(n+4){display:none}
+}
+.note{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:13px;color:var(--muted)}
+.note svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--gold)}
+
+/* Reviews */
+.reviews-band{background:var(--paper);border-block:1px solid var(--line)}
+.rating{display:flex;align-items:center;gap:16px}
+.rating .big{font-family:var(--serif);font-size:64px;line-height:1}
+.stars{display:flex;gap:3px;color:var(--gold)}
+.stars svg{width:16px;height:16px}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.review{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;display:flex;flex-direction:column;gap:16px;min-height:220px}
+.review p{margin:0;font-family:var(--serif);font-size:21px;line-height:1.4}
+.review .who{margin-top:auto;display:flex;align-items:center;gap:12px;font-size:14px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--nude);display:grid;place-items:center;font-weight:600;color:var(--rose-deep)}
+.review.empty{border-style:dashed;background:transparent;justify-content:center;align-items:flex-start;color:var(--muted)}
+.review.empty .stars{color:var(--line)}
+.skel{height:10px;border-radius:6px;background:var(--sand)}
+@media (max-width:900px){.reviews{grid-template-columns:1fr}.review.empty:nth-child(n+2){display:none}}
+
+/* Booking */
+.book{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.book-aside .lead{margin-top:16px}
+.steps{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:18px}
+.steps li{display:flex;gap:14px;align-items:flex-start;font-size:15px}
+.steps span{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--blush);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--rose-deep)}
+.card{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(20px,3.4vw,34px);box-shadow:var(--shadow)}
+.card h3{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.card h3 + *{margin-top:0}
+.block + .block{margin-top:28px;padding-top:26px;border-top:1px solid var(--line)}
+.month{font-family:var(--serif);font-size:22px;margin:-4px 0 12px}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;margin:0 -2px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;width:64px;padding:10px 0;border-radius:16px;border:1px solid var(--line);background:var(--cream);cursor:pointer;text-align:center;line-height:1.2;
+  transition:background-color 200ms ease,border-color 200ms ease,color 200ms ease,transform 160ms var(--ease-out)}
+.chip small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);transition:color 200ms ease}
+.chip b{display:block;font-size:20px;font-weight:600;margin-top:2px}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.chip[aria-pressed="true"] small{color:color-mix(in srgb,var(--cream) 70%,transparent)}
+.chip:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+@media (hover:hover){.chip:not(:disabled):not([aria-pressed="true"]):hover{border-color:var(--blush)}}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;min-height:104px;align-content:start}
+.slot{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--cream);cursor:pointer;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;
+  transition:background-color 200ms ease,border-color 200ms ease,color 200ms ease,transform 160ms var(--ease-out)}
+.slot:active{transform:scale(.96)}
+.slot[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:#fff}
+@media (hover:hover){.slot:not([aria-pressed="true"]):hover{border-color:var(--blush)}}
+.slots-info{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--muted);min-height:20px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--blush);flex:none}
+.empty-day{grid-column:1/-1;padding:22px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted);font-size:14px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:grid;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;font-weight:600}
+.field label small{font-weight:500;color:var(--muted)}
+.field input,.field textarea{width:100%;min-height:50px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--cream);font-size:16px;outline:none;transition:border-color 200ms ease,box-shadow 200ms ease}
+.field textarea{min-height:84px;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:var(--blush);box-shadow:0 0 0 4px color-mix(in srgb,var(--blush) 25%,transparent)}
+.field .err{font-size:12px;color:var(--rose-deep);min-height:16px}
+.field input[aria-invalid="true"]{border-color:var(--rose)}
+@media (max-width:560px){.fields{grid-template-columns:1fr}}
+.summary{display:flex;align-items:center;gap:12px;margin:22px 0 16px;padding:14px 16px;border-radius:14px;background:var(--sand);font-size:14px;min-height:52px}
+.summary svg{width:18px;height:18px;color:var(--rose-deep);flex:none}
+.card .btn{width:100%}
+.disclaimer{margin:12px 0 0;font-size:12px;color:var(--muted);text-align:center}
+@media (max-width:900px){.book{grid-template-columns:minmax(0,1fr)}}
+
+/* Location */
+.loc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:18px}
+.map{position:relative;min-height:380px;border-radius:var(--r-lg);overflow:hidden;background:
+  radial-gradient(circle at 30% 40%,rgba(255,255,255,.7),transparent 40%),
+  repeating-linear-gradient(32deg,transparent 0 46px,rgba(185,119,111,.10) 46px 48px),
+  repeating-linear-gradient(-58deg,transparent 0 70px,rgba(58,46,41,.06) 70px 72px),var(--sand);
+  display:grid;place-items:center;text-align:center;border:1px solid var(--line)}
+.pin{width:54px;height:54px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--rose);display:grid;place-items:center;margin:0 auto 18px;box-shadow:0 10px 24px -8px rgba(154,92,85,.6)}
+.pin::after{content:"";width:18px;height:18px;border-radius:50%;background:var(--paper)}
+.map p{margin:0;color:var(--muted);font-size:14px}
+.map strong{display:block;font-family:var(--serif);font-size:26px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.info{display:grid;gap:18px}
+.info .card{box-shadow:none}
+.hours{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
+.hours li{display:flex;justify-content:space-between;gap:12px}
+.hours li span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
+.hours li.today{font-weight:600}.hours li.today span:last-child{color:var(--rose-deep)}
+.pending{display:inline-block;font-size:12px;font-weight:600;color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent);padding:3px 10px;border-radius:999px}
+.info .btn + .btn{margin-top:10px}
+@media (max-width:860px){.loc{grid-template-columns:minmax(0,1fr)}.map{min-height:280px}}
+
+/* Footer */
+footer{padding:48px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+
+/* Gallery view (independent) */
+.gview{position:fixed;inset:0;z-index:60;background:var(--cream);overflow-y:auto;overscroll-behavior:contain;
+  opacity:0;transform:translateY(24px);visibility:hidden;transition:opacity 300ms var(--ease-out),transform 300ms var(--ease-out),visibility 0s 300ms}
+.gview.open{opacity:1;transform:none;visibility:visible;transition:opacity 340ms var(--ease-out),transform 340ms var(--ease-out),visibility 0s}
+.gview-bar{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--cream) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.gview-bar .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.gview-bar .btn{min-height:42px;padding:0 18px;font-size:14px}
+.gview h2{font-size:clamp(32px,4vw,44px)}
+.masonry{columns:3 260px;column-gap:14px;padding:32px 0 72px}
+.masonry .tile{display:block;width:100%;margin:0 0 14px;break-inside:avoid}
+.masonry .tile .ph{height:auto;aspect-ratio:var(--ar,4/5)}
+.masonry .tile img{height:auto}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:70;background:rgba(32,24,21,.92);display:grid;place-items:center;padding:24px;opacity:0;visibility:hidden;transition:opacity 220ms ease,visibility 0s 220ms}
+.lb.open{opacity:1;visibility:visible;transition:opacity 250ms ease,visibility 0s}
+.lb-stage{width:min(900px,100%);max-height:82vh;aspect-ratio:4/5;border-radius:var(--r-md);overflow:hidden;transform:scale(.96);transition:transform 250ms var(--ease-out)}
+.lb.open .lb-stage{transform:none}
+.lb-stage img,.lb-stage .ph{width:100%;height:100%;object-fit:contain}
+.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background-color 200ms ease,transform 160ms var(--ease-out)}
+.lb button:active{transform:scale(.94)}
+@media (hover:hover){.lb button:hover{background:rgba(255,255,255,.22)}}
+.lb button svg{width:20px;height:20px}
+.lb .x{top:18px;right:18px}.lb .prev{left:18px;top:50%;margin-top:-24px}.lb .next{right:18px;top:50%;margin-top:-24px}
+.lb .count{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:rgba(255,255,255,.7);font-size:13px;font-variant-numeric:tabular-nums}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:80;transform:translate(-50%,calc(100% + 40px));background:var(--ink);color:var(--cream);padding:14px 20px;border-radius:16px;font-size:14px;box-shadow:0 18px 40px -16px rgba(0,0,0,.4);display:flex;gap:10px;align-items:center;max-width:calc(100% - 32px);visibility:hidden;transition:transform 400ms ease,visibility 0s 400ms}
+.toast.show{transform:translate(-50%,0);visibility:visible;transition:transform 400ms ease,visibility 0s}
+.toast svg{width:18px;height:18px;color:var(--blush);flex:none}
+
+body.locked{overflow:hidden}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal,.reveal.in{transform:none;transition:opacity 300ms ease}
+  .gview,.gview.open{transform:none}
+  .lb-stage{transform:none!important}
+  .tile img,.tile .ph{transition:none}
+  .toast{transition:opacity 200ms ease;transform:translate(-50%,0);opacity:0}.toast.show{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9L12 2.8Z"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9.5" r="1.8"/><path d="m3.5 17 5-4.5 4 3.5 3-2.5 5 4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5L16 14l4 1.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c.4 3.9 2.1 5.6 6 6-3.9.4-5.6 2.1-6 6-.4-3.9-2.1-5.6-6-6 3.9-.4 5.6-2.1 6-6Z"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Da Nails Estudio, inicio"><b data-f="nombre">Da Nails</b><span>Estudio</span></a>
+    <nav class="navlinks" aria-label="Secciones">
+      <a href="#galeria">Galería</a><a href="#resenas">Reseñas</a><a href="#agenda">Agenda</a><a href="#ubicacion">Ubicación</a>
+    </nav>
+    <a class="btn btn-primary" href="#agenda">Agendar cita</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow reveal">Estética de uñas</span>
+        <h1 class="reveal">Tus manos,<br>en las <em>mejores</em> manos.</h1>
+        <p class="lead reveal">Un espacio tranquilo y cuidado para consentirte. Elige el día y la hora que te queden mejor y aparta tu lugar en minutos.</p>
+        <div class="hero-ctas reveal">
+          <a class="btn btn-rose" href="#agenda"><svg><use href="#i-cal"/></svg>Agendar mi cita</a>
+          <a class="btn btn-ghost" href="#galeria">Ver trabajos</a>
+        </div>
+        <div class="hero-meta reveal">
+          <div><strong id="metaRating">—</strong>Calificación en Google</div>
+          <div><strong id="metaToday">—</strong>Horario de hoy</div>
+        </div>
+      </div>
+      <figure class="arch reveal" style="margin:0">
+        <div class="arch-frame"><img src="img/hero.jpg" width="1800" height="1013" alt="Clienta sonriendo mostrando su manicure en el estudio" fetchpriority="high"></div>
+        <figcaption class="arch-badge"><i><svg width="18" height="18"><use href="#i-sparkle"/></svg></i><span><b>Agenda en línea</b>Elige tu horario</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- GALERÍA (vista breve) -->
+  <section class="sec" id="galeria" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="eyebrow">Nuestros trabajos</span><h2>Un vistazo al estudio</h2></div>
+        <button class="btn btn-ghost" type="button" data-open-gallery>Ver galería completa <svg><use href="#i-arrow"/></svg></button>
+      </div>
+      <div class="bento reveal" id="bento"></div>
+      <p class="note" id="galleryNote" hidden><svg><use href="#i-info"/></svg>Espacios reservados para las fotos del estudio publicadas en Google Maps.</p>
+    </div>
+  </section>
+
+  <!-- RESEÑAS -->
+  <section class="sec reviews-band" id="resenas">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="eyebrow">Lo que dicen nuestras clientas</span><h2>Reseñas</h2></div>
+        <div class="rating" id="ratingBox"></div>
+      </div>
+      <div class="reviews reveal" id="reviews"></div>
+      <div style="margin-top:32px" class="reveal">
+        <button class="btn btn-primary" type="button" data-final="Dejar una reseña en Google Maps"><svg><use href="#i-star"/></svg>Dejar reseña en Google <span class="soon">Próximamente</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENDA -->
+  <section class="sec" id="agenda">
+    <div class="wrap book">
+      <div class="book-aside reveal">
+        <span class="eyebrow">Agenda en línea</span>
+        <h2 style="margin-top:14px">Aparta tu cita</h2>
+        <p class="lead">Solo verás los horarios libres. Si alguien ya apartó un horario, deja de aparecer en la lista.</p>
+        <ol class="steps">
+          <li><span>1</span>Elige el día</li>
+          <li><span>2</span>Toca un horario disponible</li>
+          <li><span>3</span>Escribe tu nombre y celular para confirmarte</li>
+        </ol>
+      </div>
+
+      <form class="card reveal" id="bookForm" novalidate>
+        <div class="block">
+          <h3>Día</h3>
+          <p class="month" id="monthLabel"></p>
+          <div class="days" id="days" role="group" aria-label="Elige un día"></div>
+        </div>
+        <div class="block">
+          <h3>Horarios disponibles</h3>
+          <div class="slots" id="slots" role="group" aria-label="Elige un horario" aria-live="polite"></div>
+          <div class="slots-info" id="slotsInfo"></div>
+        </div>
+        <div class="block">
+          <h3>Tus datos</h3>
+          <div class="fields">
+            <div class="field">
+              <label for="fName">Nombre</label>
+              <input id="fName" name="nombre" autocomplete="name" placeholder="Tu nombre" required maxlength="60">
+              <span class="err" id="eName"></span>
+            </div>
+            <div class="field">
+              <label for="fPhone">Celular</label>
+              <input id="fPhone" name="celular" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10 dígitos" required maxlength="14">
+              <span class="err" id="ePhone"></span>
+            </div>
+            <div class="field full">
+              <label for="fNote">¿Qué te quieres hacer? <small>(opcional)</small></label>
+              <textarea id="fNote" name="nota" maxlength="240" placeholder="Ej. diseño, retiro, idea que traes en mente…"></textarea>
+            </div>
+          </div>
+          <div class="summary" id="summary"><svg><use href="#i-cal"/></svg><span>Elige un día y un horario.</span></div>
+          <button class="btn btn-rose" type="submit" data-final="El envío de citas">Enviar cita <span class="soon">Próximamente</span></button>
+          <p class="disclaimer">Página de muestra: el envío se activará en la versión final.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- UBICACIÓN -->
+  <section class="sec" id="ubicacion" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="eyebrow">Visítanos</span><h2>Ubicación</h2></div>
+      </div>
+      <div class="loc">
+        <div class="map reveal" id="map">
+          <div><div class="pin"></div><strong data-f="nombreCompleto">Da Nails Estudio</strong><p id="addrMap"></p></div>
+        </div>
+        <div class="info reveal">
+          <div class="card">
+            <h3>Dirección</h3>
+            <p style="margin:0 0 18px" id="addr"></p>
+            <button class="btn btn-primary" type="button" data-final="Cómo llegar"><svg><use href="#i-pin"/></svg>Cómo llegar <span class="soon">Próximamente</span></button>
+            <button class="btn btn-ghost" type="button" data-final="Llamar al estudio"><svg><use href="#i-phone"/></svg>Llamar <span class="soon">Próximamente</span></button>
+          </div>
+          <div class="card">
+            <h3>Horario</h3>
+            <ul class="hours" id="hours"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#inicio"><b>Da Nails</b><span>Estudio</span></a>
+    <span>© <span id="year"></span> Da Nails Estudio · Estética de uñas</span>
+  </div>
+</footer>
+
+<!-- Galería completa: vista independiente -->
+<div class="gview" id="gview" role="dialog" aria-modal="true" aria-labelledby="gTitle" aria-hidden="true">
+  <div class="gview-bar">
+    <div class="wrap">
+      <button class="btn btn-ghost" type="button" data-close-gallery><svg><use href="#i-back"/></svg>Volver</button>
+      <a class="brand" href="#inicio" data-close-gallery><b>Da Nails</b><span>Estudio</span></a>
+      <a class="btn btn-primary" href="#agenda" data-close-gallery>Agendar</a>
+    </div>
+  </div>
+  <div class="wrap" style="padding-top:40px">
+    <span class="eyebrow">Galería</span>
+    <h2 id="gTitle" style="margin-top:12px">Todos nuestros trabajos</h2>
+    <div class="masonry" id="masonry"></div>
+  </div>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada" aria-hidden="true">
+  <div class="lb-stage" id="lbStage"></div>
+  <button class="x" type="button" aria-label="Cerrar"><svg><use href="#i-x"/></svg></button>
+  <button class="prev" type="button" aria-label="Anterior"><svg><use href="#i-left"/></svg></button>
+  <button class="next" type="button" aria-label="Siguiente"><svg><use href="#i-right"/></svg></button>
+  <div class="count" id="lbCount"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><svg><use href="#i-info"/></svg><span></span></div>
+
+<script>
+/* ============================================================
+   DATOS DEL NEGOCIO — reemplazar con la información de Google Maps.
+   Todo lo que esté en null se muestra como "Por confirmar".
+   ============================================================ */
+const NEGOCIO = {
+  nombre: "Da Nails Estudio",
+  direccion: null,          // "Calle 00 #000, Colonia, Ciudad, CP"
+  telefono: null,           // "9990000000"
+  calificacion: null,       // 4.9
+  totalResenas: null,       // 120
+  mapsUrl: null,            // enlace de Google Maps (Cómo llegar)
+  resenaUrl: null,          // enlace "Escribir una reseña"
+  // Horario publicado en Maps: [abre, cierra] en formato 24 h, o null si cierra. 0 = domingo.
+  horario: null,
+  // Fotos del estudio: [{src:"img/foto1.jpg", alt:"Descripción"}]
+  fotos: [],
+  // Mejores reseñas: [{nombre:"Ana", estrellas:5, texto:"..."}]
+  resenas: []
+};
+
+/* Horario SOLO para que la agenda de esta muestra funcione.
+   Se sustituye por NEGOCIO.horario en cuanto se capture. */
+const HORARIO_DEMO = {0:null,1:["10:00","19:00"],2:["10:00","19:00"],3:["10:00","19:00"],4:["10:00","19:00"],5:["10:00","19:00"],6:["10:00","17:00"]};
+const DURACION_MIN = 60;   // duración de cada cita
+const DIAS_AGENDA = 21;    // días visibles en la agenda
+
+/* ============================================================ */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const DIAS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+const PENDIENTE = '<span class="pending">Por confirmar</span>';
+const horario = NEGOCIO.horario || HORARIO_DEMO;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+$("#year").textContent = new Date().getFullYear();
+
+/* ---------- Toast ---------- */
+let toastT;
+function toast(msg){
+  const t = $("#toast"); $("span", t).textContent = msg;
+  t.classList.add("show"); clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove("show"), 2800);
+}
+/* Botones deshabilitados en la muestra */
+$$("[data-final]").forEach(b => {
+  b.setAttribute("aria-disabled","true");
+  b.addEventListener("click", e => { e.preventDefault(); toast(`${b.dataset.final}: disponible en la versión final.`); });
+});
+
+/* ---------- Nav ---------- */
+const nav = $("#nav");
+addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 8), {passive:true});
+
+/* ---------- Reveal on scroll ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -60px 0px"});
+$$(".reveal").forEach(el => io.observe(el));
+
+/* ---------- Hero meta ---------- */
+const hoy = new Date();
+$("#metaRating").innerHTML = NEGOCIO.calificacion ? `${NEGOCIO.calificacion} ★` : "Por confirmar";
+const hH = horario[hoy.getDay()];
+$("#metaToday").textContent = NEGOCIO.horario ? (hH ? `${hH[0]} – ${hH[1]}` : "Cerrado") : "Por confirmar";
+
+/* ---------- Galería ---------- */
+const fotos = NEGOCIO.fotos.length ? NEGOCIO.fotos : Array.from({length:9}, (_,i) => ({ph:true, alt:`Foto ${i+1} del estudio (pendiente)`}));
+const ratios = ["4/5","1/1","3/4","4/5","5/4","3/4","1/1","4/5","3/4"];
+const media = (f,i) => f.ph
+  ? `<div class="ph ph-${i%6}" style="--ar:${ratios[i%ratios.length]}"><div><svg><use href="#i-img"/></svg>Foto ${i+1}</div></div>`
+  : `<img src="${esc(f.src)}" alt="${esc(f.alt||"")}" loading="lazy" decoding="async">`;
+$("#galleryNote").hidden = !!NEGOCIO.fotos.length;
+$("#bento").innerHTML = fotos.slice(0,5).map((f,i) => `<button class="tile" type="button" data-i="${i}" aria-label="Ampliar ${esc(f.alt||"foto")}">${media(f,i)}</button>`).join("");
+$("#masonry").innerHTML = fotos.map((f,i) => `<button class="tile" type="button" data-i="${i}" aria-label="Ampliar ${esc(f.alt||"foto")}">${media(f,i)}</button>`).join("");
+
+const gview = $("#gview");
+let lastFocus;
+function openGallery(push=true){
+  if(gview.classList.contains("open")) return;
+  lastFocus = document.activeElement;
+  gview.classList.add("open"); gview.setAttribute("aria-hidden","false"); gview.scrollTop = 0;
+  document.body.classList.add("locked");
+  if(push) history.pushState({g:1}, "", "#galeria-completa");
+  setTimeout(() => $("[data-close-gallery]", gview).focus({preventScroll:true}), 50);
+}
+function closeGallery(fromPop=false){
+  if(!gview.classList.contains("open")) return;
+  gview.classList.remove("open"); gview.setAttribute("aria-hidden","true");
+  document.body.classList.remove("locked");
+  if(!fromPop && location.hash === "#galeria-completa") history.back();
+  lastFocus && lastFocus.focus && lastFocus.focus({preventScroll:true});
+}
+$$("[data-open-gallery]").forEach(b => b.addEventListener("click", () => openGallery()));
+$$("[data-close-gallery]").forEach(b => b.addEventListener("click", e => {
+  const href = b.getAttribute("href");
+  if(href){ e.preventDefault(); closeGallery(); setTimeout(() => $(href).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}), 120); }
+  else closeGallery();
+}));
+addEventListener("popstate", () => { if(location.hash === "#galeria-completa") openGallery(false); else { closeLb(); closeGallery(true); } });
+if(location.hash === "#galeria-completa") openGallery(false);
+
+/* ---------- Lightbox ---------- */
+const lb = $("#lb"); let lbI = 0;
+function showLb(i){
+  lbI = (i + fotos.length) % fotos.length;
+  const f = fotos[lbI];
+  $("#lbStage").innerHTML = f.ph ? `<div class="ph ph-${lbI%6}"><div><svg><use href="#i-img"/></svg>Foto ${lbI+1} · pendiente</div></div>` : `<img src="${esc(f.src)}" alt="${esc(f.alt||"")}">`;
+  $("#lbCount").textContent = `${lbI+1} / ${fotos.length}`;
+}
+function openLb(i){ showLb(i); lb.classList.add("open"); lb.setAttribute("aria-hidden","false"); document.body.classList.add("locked"); $(".x",lb).focus({preventScroll:true}); }
+function closeLb(){ if(!lb.classList.contains("open")) return; lb.classList.remove("open"); lb.setAttribute("aria-hidden","true"); if(!gview.classList.contains("open")) document.body.classList.remove("locked"); }
+document.addEventListener("click", e => { const t = e.target.closest(".tile"); if(t) openLb(+t.dataset.i); });
+$(".x",lb).onclick = closeLb; $(".prev",lb).onclick = () => showLb(lbI-1); $(".next",lb).onclick = () => showLb(lbI+1);
+lb.addEventListener("click", e => { if(e.target === lb) closeLb(); });
+let tx = null;
+lb.addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, {passive:true});
+lb.addEventListener("touchend", e => { if(tx===null) return; const d = e.changedTouches[0].clientX - tx; if(Math.abs(d) > 40) showLb(lbI + (d < 0 ? 1 : -1)); tx = null; });
+document.addEventListener("keydown", e => {
+  if(lb.classList.contains("open")){
+    if(e.key === "Escape") closeLb(); else if(e.key === "ArrowRight") showLb(lbI+1); else if(e.key === "ArrowLeft") showLb(lbI-1);
+  } else if(e.key === "Escape") closeGallery();
+});
+
+/* ---------- Reseñas ---------- */
+const star = '<svg><use href="#i-star"/></svg>';
+$("#ratingBox").innerHTML = NEGOCIO.calificacion
+  ? `<span class="big">${NEGOCIO.calificacion}</span><div><div class="stars">${star.repeat(5)}</div><small style="color:var(--muted)">${NEGOCIO.totalResenas ?? ""} reseñas en Google</small></div>`
+  : `<div><div class="stars" style="color:var(--line)">${star.repeat(5)}</div><small style="color:var(--muted)">Calificación de Google · por confirmar</small></div>`;
+$("#reviews").innerHTML = NEGOCIO.resenas.length
+  ? NEGOCIO.resenas.slice(0,3).map(r => `<article class="review"><div class="stars">${star.repeat(r.estrellas||5)}</div><p>“${esc(r.texto)}”</p><div class="who"><span class="avatar">${esc(r.nombre[0])}</span><b>${esc(r.nombre)}</b></div></article>`).join("")
+  : [0,1,2].map(() => `<article class="review empty"><div class="stars">${star.repeat(5)}</div><div style="display:grid;gap:8px;width:100%"><div class="skel" style="width:92%"></div><div class="skel" style="width:78%"></div><div class="skel" style="width:60%"></div></div><small>Aquí se mostrará una de las mejores reseñas de Google Maps.</small></article>`).join("");
+
+/* ---------- Ubicación y horario ---------- */
+$("#addr").innerHTML = NEGOCIO.direccion ? esc(NEGOCIO.direccion) : PENDIENTE;
+$("#addrMap").innerHTML = NEGOCIO.direccion ? esc(NEGOCIO.direccion) : "Mapa disponible al confirmar la dirección";
+$("#hours").innerHTML = [1,2,3,4,5,6,0].map(d => {
+  const h = NEGOCIO.horario ? NEGOCIO.horario[d] : undefined;
+  const txt = h === undefined ? PENDIENTE : (h ? `${h[0]} – ${h[1]}` : "Cerrado");
+  return `<li class="${d === hoy.getDay() ? "today" : ""}"><span>${DIAS[d]}</span><span>${txt}</span></li>`;
+}).join("");
+
+/* ---------- Agenda ---------- */
+const KEY = "danails_citas_v1";
+const pad = n => String(n).padStart(2,"0");
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const toMin = s => { const [h,m] = s.split(":").map(Number); return h*60+m; };
+const fmt = m => `${pad(Math.floor(m/60))}:${pad(m%60)}`;
+const citasGuardadas = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+
+/* Simulación de horarios ya apartados por otras personas (solo muestra).
+   En la versión final esto viene del servidor. */
+function ocupadoDemo(fecha, hora){
+  let h = 0; for(const c of fecha+hora) h = (h*31 + c.charCodeAt(0)) >>> 0;
+  return h % 100 < 30;
+}
+function horariosDelDia(d){
+  const h = horario[d.getDay()]; if(!h) return {libres:[], ocupados:0, cerrado:true};
+  const fecha = ymd(d), guardadas = citasGuardadas()[fecha] || [];
+  const ahora = new Date(), esHoy = fecha === ymd(ahora), minAhora = ahora.getHours()*60 + ahora.getMinutes() + 30;
+  const libres = []; let ocupados = 0;
+  for(let m = toMin(h[0]); m + DURACION_MIN <= toMin(h[1]); m += DURACION_MIN){
+    if(esHoy && m < minAhora) continue;
+    const hora = fmt(m);
+    if(ocupadoDemo(fecha, hora) || guardadas.includes(hora)) ocupados++; else libres.push(hora);
+  }
+  return {libres, ocupados, cerrado:false};
+}
+
+const sel = {fecha:null, hora:null};
+const dias = Array.from({length:DIAS_AGENDA}, (_,i) => { const d = new Date(hoy); d.setHours(0,0,0,0); d.setDate(d.getDate()+i); return d; });
+const fMes = new Intl.DateTimeFormat("es-MX",{month:"long", year:"numeric"});
+const fCorto = new Intl.DateTimeFormat("es-MX",{weekday:"short"});
+const fLargo = new Intl.DateTimeFormat("es-MX",{weekday:"long", day:"numeric", month:"long"});
+
+$("#days").innerHTML = dias.map((d,i) => {
+  const info = horariosDelDia(d), sinLugar = info.cerrado || !info.libres.length;
+  const label = info.cerrado ? "cerrado" : (!info.libres.length ? "sin horarios" : "");
+  return `<button type="button" class="chip" data-i="${i}" aria-pressed="false" ${sinLugar ? "disabled" : ""} aria-label="${fLargo.format(d)}${label ? ", "+label : ""}"><small>${fCorto.format(d).replace(".","")}</small><b>${d.getDate()}</b></button>`;
+}).join("");
+
+function pintarHorarios(){
+  const d = dias[sel.fecha];
+  const mes = fMes.format(d); $("#monthLabel").textContent = mes[0].toUpperCase() + mes.slice(1);
+  const {libres, ocupados} = horariosDelDia(d);
+  $("#slots").innerHTML = libres.length
+    ? libres.map(h => `<button type="button" class="slot" aria-pressed="${h===sel.hora}" data-h="${h}">${h}</button>`).join("")
+    : `<div class="empty-day">Ya no hay horarios libres este día. Prueba con otro.</div>`;
+  $("#slotsInfo").innerHTML = ocupados
+    ? `<span class="dot"></span>${ocupados} ${ocupados === 1 ? "horario ya está ocupado" : "horarios ya están ocupados"} y no se muestran.`
+    : "";
+  $("#slotsInfo").insertAdjacentHTML("beforeend", NEGOCIO.horario ? "" : `${ocupados ? " · " : ""}Horario de muestra.`);
+  pintarResumen();
+}
+function pintarResumen(){
+  $("#summary span").innerHTML = sel.hora
+    ? `<b style="text-transform:capitalize">${fLargo.format(dias[sel.fecha])}</b> a las <b>${sel.hora}</b>`
+    : (sel.fecha === null ? "Elige un día y un horario." : "Ahora elige un horario.");
+}
+$("#days").addEventListener("click", e => {
+  const c = e.target.closest(".chip"); if(!c || c.disabled) return;
+  $$(".chip").forEach(x => x.setAttribute("aria-pressed", x === c));
+  sel.fecha = +c.dataset.i; sel.hora = null; pintarHorarios();
+});
+$("#slots").addEventListener("click", e => {
+  const s = e.target.closest(".slot"); if(!s) return;
+  sel.hora = s.dataset.h;
+  $$(".slot").forEach(x => x.setAttribute("aria-pressed", x === s));
+  pintarResumen();
+});
+/* Selecciona el primer día con lugar */
+const primero = $(".chip:not(:disabled)");
+if(primero){ primero.setAttribute("aria-pressed","true"); sel.fecha = +primero.dataset.i; pintarHorarios(); }
+
+/* Validación en vivo del formulario */
+const fName = $("#fName"), fPhone = $("#fPhone");
+fPhone.addEventListener("input", () => { fPhone.value = fPhone.value.replace(/\D/g,"").slice(0,10); });
+function validar(el, errEl, ok, msg){
+  const bien = ok(el.value.trim());
+  el.setAttribute("aria-invalid", bien ? "false" : "true"); errEl.textContent = bien ? "" : msg;
+  return bien;
+}
+fName.addEventListener("blur", () => fName.value && validar(fName, $("#eName"), v => v.length >= 2, "Escribe tu nombre."));
+fPhone.addEventListener("blur", () => fPhone.value && validar(fPhone, $("#ePhone"), v => /^\d{10}$/.test(v), "Deben ser 10 dígitos."));
+$("#bookForm").addEventListener("submit", e => e.preventDefault());
+</script>
+</body>
+</html>
